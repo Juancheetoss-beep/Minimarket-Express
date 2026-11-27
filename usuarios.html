@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Administración de usuarios y roles de Express Minimarket.">
+  <title>Usuarios · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html" aria-current="page">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Usuarios</h2>
+    <p>Alta, edición y baja lógica de las cuentas que acceden a la tienda, con su rol asignado.</p>
+
+    <p id="mensaje" class="mensaje-estado" role="alert" tabindex="-1"></p>
+
+    <p id="zona-sin-sesion" class="mensaje-estado mensaje-estado--aviso" role="status" hidden>
+      No hay ninguna sesión iniciada. <a href="inicio_sesion.html">Inicie sesión</a> como administrador para gestionar los usuarios.
+    </p>
+
+    <div id="zona-gestion" hidden>
+      <section class="seccion" aria-labelledby="tit-form">
+        <h3 id="tit-form">Registro de usuarios</h3>
+
+        <form class="formulario" id="form-usuario" novalidate>
+          <p>
+            <label for="usu-usuario">Usuario</label>
+            <input class="campo" type="text" id="usu-usuario" autocomplete="off" required>
+            <span class="texto-ayuda">Debe ser único; no se distinguen mayúsculas de minúsculas.</span>
+          </p>
+          <p>
+            <label for="usu-nombre">Nombre completo</label>
+            <input class="campo" type="text" id="usu-nombre" autocomplete="name" required>
+          </p>
+          <p>
+            <label for="usu-rol">Rol</label>
+            <select class="campo" id="usu-rol">
+              <option value="vendedor">Vendedor(a) / Cajista</option>
+              <option value="administrador">Administrador(a)</option>
+            </select>
+          </p>
+          <div class="info-rol" id="info-rol">
+            <h4>Permisos del rol seleccionado</h4>
+            <p id="rol-descripcion" class="texto-ayuda"></p>
+            <ul class="perfil-permisos" id="rol-permisos"></ul>
+          </div>
+          <p>
+            <label for="usu-clave">Contraseña</label>
+            <input class="campo" type="password" id="usu-clave" autocomplete="new-password" aria-describedby="ayuda-clave">
+            <span class="texto-ayuda" id="ayuda-clave">Debe tener al menos 6 caracteres.</span>
+          </p>
+          <p>
+            <label class="campo-check" for="usu-activo">
+              <input type="checkbox" id="usu-activo" checked>
+              Usuario activo
+            </label>
+          </p>
+          <div class="acciones-formulario">
+            <button type="submit" class="boton" id="boton-guardar">Guardar usuario</button>
+            <button type="button" class="boton boton--secundario" id="boton-cancelar" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="seccion" aria-labelledby="tit-lista">
+        <h3 id="tit-lista">Lista de usuarios</h3>
+
+        <div class="barra-busqueda">
+          <label for="buscar-usuario">Buscar por usuario o nombre
+            <input class="buscador" type="search" id="buscar-usuario" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="tabla-scroll" role="region" aria-label="Usuarios registrados con su rol y estado" tabindex="0">
+          <table class="tabla-datos">
+            <caption>Usuarios registrados con su rol y estado</caption>
+            <thead>
+              <tr>
+                <th scope="col">Usuario</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Rol</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="usuarios-cuerpo"></tbody>
+          </table>
+        </div>
+        <p class="sin-resultados" id="sin-usuarios" hidden>No se encontraron usuarios con esos criterios.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie-pagina">
+    <p><a href="perfil.html">Ver mi perfil</a> · <a href="index.html">Panel principal</a></p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/usuarios.js" defer></script>
+</body>
+</html>

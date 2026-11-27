@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registro de ingresos y egresos con balance por período.">
+  <title>Dinero · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html" aria-current="page">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Ingresos y movimientos de dinero</h2>
+    <p>Registro de movimientos y balance del período consultado.</p>
+
+    <section class="seccion" aria-labelledby="tit-form">
+      <h3 id="tit-form">Registrar un movimiento</h3>
+      <p id="mensaje" class="mensaje-estado" role="alert" tabindex="-1"></p>
+
+      <form class="formulario" id="form-movimiento" novalidate>
+        <p>
+          <label for="m-concepto">Concepto</label>
+          <input class="campo" type="text" id="m-concepto" autocomplete="off" required>
+        </p>
+        <p>
+          <label for="m-monto">Monto</label>
+          <input class="campo" type="number" id="m-monto" step="0.01" min="0.01" inputmode="decimal" required>
+        </p>
+        <p>
+          <label for="m-tipo">Tipo de movimiento</label>
+          <select class="campo" id="m-tipo">
+            <option value="ingreso">Ingreso</option>
+            <option value="egreso">Egreso</option>
+          </select>
+        </p>
+        <p>
+          <label for="m-fecha">Fecha</label>
+          <input class="campo" type="date" id="m-fecha" required>
+        </p>
+        <div class="acciones-formulario">
+          <button type="submit" class="boton">Guardar movimiento</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-balance">
+      <h3 id="tit-balance">Balance del período</h3>
+
+      <form class="filtros" id="form-balance" novalidate>
+        <p>
+          <label for="b-desde">Desde (fecha)
+            <input class="campo" type="date" id="b-desde">
+          </label>
+          <label for="b-hasta">Hasta (fecha)
+            <input class="campo" type="date" id="b-hasta">
+          </label>
+        </p>
+        <div class="filtros__acciones">
+          <button type="submit" class="boton">Calcular balance</button>
+          <button type="button" class="boton boton--secundario" id="limpiar-periodo">Ver todo el historial</button>
+        </div>
+      </form>
+
+      <p id="resumen" aria-live="polite"></p>
+
+      <dl class="resumen-datos">
+        <div class="resumen-datos__item">
+          <dt>Ingresos</dt>
+          <dd id="ingresos">0,00</dd>
+        </div>
+        <div class="resumen-datos__item">
+          <dt>Egresos</dt>
+          <dd id="egresos">0,00</dd>
+        </div>
+        <div class="resumen-datos__item resumen-datos__item--destacado" id="item-balance">
+          <dt>Balance (ingresos menos egresos)</dt>
+          <dd id="balance">0,00</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-detalle">
+      <h3 id="tit-detalle">Detalle de movimientos</h3>
+
+      <div class="tabla-scroll" role="region" aria-label="Movimientos de dinero ordenados por fecha" tabindex="0">
+        <table class="tabla-datos">
+          <caption>Movimientos de dinero ordenados por fecha</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Concepto</th>
+              <th scope="col">Tipo</th>
+              <th scope="col" class="celda-numero">Monto</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-movimientos"></tbody>
+        </table>
+      </div>
+      <p class="sin-resultados" id="sin-movimientos" hidden>No hay movimientos registrados en este período.</p>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <p><a href="index.html">Volver al panel principal</a></p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/dinero.js" defer></script>
+</body>
+</html>

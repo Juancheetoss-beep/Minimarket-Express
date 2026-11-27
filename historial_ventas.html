@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta de ventas por rango de fechas y por producto.">
+  <title>Historial de ventas · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html" aria-current="page">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Historial de ventas</h2>
+    <p>Consulta de ventas por rango de fechas y por producto.</p>
+
+    <section class="seccion" aria-labelledby="tit-filtros">
+      <h3 id="tit-filtros">Filtros de consulta</h3>
+      <p id="mensaje" class="mensaje-estado" role="alert" tabindex="-1"></p>
+
+      <form class="filtros" id="form-filtros" novalidate>
+        <p>
+          <label for="f-desde">Desde (fecha)
+            <input class="campo" type="date" id="f-desde">
+          </label>
+          <label for="f-hasta">Hasta (fecha)
+            <input class="campo" type="date" id="f-hasta">
+          </label>
+          <label for="f-producto">Producto
+            <input class="filtro" type="search" id="f-producto" autocomplete="off" placeholder="Nombre del producto">
+          </label>
+        </p>
+        <div class="filtros__acciones">
+          <button type="submit" class="boton">Aplicar filtros</button>
+          <button type="button" class="boton boton--secundario" id="limpiar-filtros">Limpiar filtros</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-resultados">
+      <h3 id="tit-resultados">Resultados</h3>
+      <p id="resumen" aria-live="polite"></p>
+
+      <div class="tabla-scroll" role="region" aria-label="Ventas que cumplen los filtros seleccionados" tabindex="0">
+        <table class="tabla-datos">
+          <caption>Ventas que cumplen los filtros seleccionados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha y hora</th>
+              <th scope="col">Artículos vendidos</th>
+              <th scope="col" class="celda-numero">Total</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-ventas"></tbody>
+        </table>
+      </div>
+      <p class="sin-resultados" id="sin-ventas" hidden>No se encontraron ventas para los filtros seleccionados.</p>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <p><a href="ventas.html">Registrar una nueva venta</a> · <a href="index.html">Panel principal</a></p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/historial_ventas.js" defer></script>
+</body>
+</html>

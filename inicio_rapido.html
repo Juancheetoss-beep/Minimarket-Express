@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accesos rápidos, indicadores del día y últimas operaciones de la tienda.">
+  <title>Inicio rápido · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html" aria-current="page">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Inicio rápido</h2>
+
+    <p class="saludo" id="saludo-rapido">Bienvenido a Express Minimarket</p>
+    <p class="saludo__fecha" id="saludo-fecha"></p>
+
+    <section class="seccion" aria-labelledby="tit-resumen-rapido">
+      <h3 id="tit-resumen-rapido">Resumen de hoy</h3>
+
+      <ul class="indicadores" aria-label="Resumen de hoy">
+        <li class="indicador">
+          <span class="indicador__etiqueta">Ventas de hoy</span>
+          <strong class="indicador__valor" id="kpi-rapido-ventas">0,00</strong>
+          <a class="indicador__enlace" href="ventas.html">Registrar venta</a>
+        </li>
+        <li class="indicador">
+          <span class="indicador__etiqueta">Dinero disponible</span>
+          <strong class="indicador__valor" id="kpi-rapido-balance">0,00</strong>
+          <a class="indicador__enlace" href="dinero.html">Ver movimientos</a>
+        </li>
+        <li class="indicador" id="tarjeta-rapido-alertas">
+          <span class="indicador__etiqueta">Productos con poco stock</span>
+          <strong class="indicador__valor" id="kpi-rapido-alertas">0</strong>
+          <a class="indicador__enlace" href="productos.html">Revisar inventario</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-accesos">
+      <h3 id="tit-accesos">Accesos rápidos</h3>
+      <p>Las tareas más frecuentes de la tienda, a un clic de distancia.</p>
+
+      <ul class="accesos" id="accesos-rapidos">
+        <li>
+          <a class="acceso" href="ventas.html">
+            <span class="acceso__titulo">Registrar venta</span>
+            <span class="acceso__descripcion">Agregue productos al carrito y confirme la venta.</span>
+          </a>
+        </li>
+        <li>
+          <a class="acceso" href="compras.html">
+            <span class="acceso__titulo">Registrar compra</span>
+            <span class="acceso__descripcion">Sume mercancía al inventario desde un proveedor.</span>
+          </a>
+        </li>
+        <li>
+          <a class="acceso" href="productos.html">
+            <span class="acceso__titulo">Ver productos</span>
+            <span class="acceso__descripcion">Consulte el inventario y el stock disponible.</span>
+          </a>
+        </li>
+        <li>
+          <a class="acceso" href="historial_ventas.html">
+            <span class="acceso__titulo">Historial de ventas</span>
+            <span class="acceso__descripcion">Filtre las ventas por fecha y por producto.</span>
+          </a>
+        </li>
+        <li>
+          <a class="acceso" href="dinero.html">
+            <span class="acceso__titulo">Dinero</span>
+            <span class="acceso__descripcion">Registre ingresos y egresos y consulte el balance.</span>
+          </a>
+        </li>
+        <li>
+          <a class="acceso" href="reportes.html">
+            <span class="acceso__titulo">Reportes</span>
+            <span class="acceso__descripcion">Vea los indicadores del período y exporte el informe.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-ultimos">
+      <h3 id="tit-ultimos">Últimas operaciones</h3>
+      <p>Las tres ventas o compras más recientes registradas en este navegador.</p>
+
+      <ul class="lista-operaciones" id="ultimos-rapidos"></ul>
+      <p class="sin-resultados" id="sin-rapidos" hidden>No hay ventas ni compras registradas todavía.</p>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <p><a href="index.html">Ir al panel principal</a></p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/inicio_rapido.js" defer></script>
+</body>
+</html>

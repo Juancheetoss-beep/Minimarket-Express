@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Perfil de usuario: rol, permisos, nombre, contraseña y cierre de sesión.">
+  <title>Perfil · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html" aria-current="page">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Mi perfil</h2>
+    <p>Información de su cuenta: rol asignado, descripción del rol, permisos y opciones del perfil.</p>
+    <p id="mensaje" class="mensaje-estado" role="alert" tabindex="-1"></p>
+
+    <p id="zona-sin-sesion" class="mensaje-estado mensaje-estado--aviso" role="status" hidden>
+      No hay ninguna sesión iniciada. <a href="inicio_sesion.html">Ir al inicio de sesión</a> para ver su perfil.
+    </p>
+
+    <div id="zona-perfil" hidden>
+      <section class="seccion" aria-labelledby="tit-datos">
+        <h3 id="tit-datos">Datos de la cuenta</h3>
+        <dl class="perfil-datos">
+          <dt>Nombre</dt>
+          <dd id="dato-nombre"></dd>
+          <dt>Usuario</dt>
+          <dd id="dato-usuario"></dd>
+          <dt>Rol asignado</dt>
+          <dd id="dato-rol"></dd>
+          <dt>Descripción del rol</dt>
+          <dd id="dato-descripcion"></dd>
+        </dl>
+      </section>
+
+      <section class="seccion" aria-labelledby="tit-permisos">
+        <h3 id="tit-permisos">Permisos del rol</h3>
+        <ul class="perfil-permisos" id="lista-permisos"></ul>
+      </section>
+
+      <section class="seccion" aria-labelledby="tit-opciones">
+        <h3 id="tit-opciones">Opciones del perfil</h3>
+
+        <h4>Editar nombre</h4>
+        <form class="formulario" id="form-nombre" novalidate>
+          <p>
+            <label for="perfil-nombre">Nombre</label>
+            <input class="campo" type="text" id="perfil-nombre" autocomplete="name" required>
+          </p>
+          <div class="acciones-formulario">
+            <button type="submit" class="boton">Guardar nombre</button>
+          </div>
+        </form>
+
+        <h4>Cambiar contraseña</h4>
+        <form class="formulario" id="form-clave" novalidate>
+          <p>
+            <label for="clave-actual">Contraseña actual</label>
+            <input class="campo" type="password" id="clave-actual" autocomplete="current-password">
+          </p>
+          <p>
+            <label for="clave-nueva">Nueva contraseña</label>
+            <input class="campo" type="password" id="clave-nueva" autocomplete="new-password" aria-describedby="ayuda-clave-nueva">
+            <span class="texto-ayuda" id="ayuda-clave-nueva">Debe tener al menos 6 caracteres.</span>
+          </p>
+          <p>
+            <label for="clave-repetir">Repetir nueva contraseña</label>
+            <input class="campo" type="password" id="clave-repetir" autocomplete="new-password">
+          </p>
+          <div class="acciones-formulario">
+            <button type="submit" class="boton">Cambiar contraseña</button>
+          </div>
+        </form>
+
+        <h4>Sesión</h4>
+        <div class="acciones-formulario">
+          <button type="button" class="boton boton--secundario" id="cerrar-sesion">Cerrar sesión</button>
+        </div>
+
+        <div id="zona-demo" hidden>
+          <h4>Datos de demostración</h4>
+          <p>Borra los productos, ventas, compras, proveedores, movimientos y alertas desestimadas, y vuelve a cargar los datos de ejemplo. No modifica los usuarios ni cierra la sesión.</p>
+          <div class="acciones-formulario">
+            <button type="button" class="boton boton--peligro" id="restablecer-demo">Restablecer datos de demostración</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie-pagina">
+    <p><a href="index.html">Volver al panel principal</a></p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/perfil.js" defer></script>
+</body>
+</html>

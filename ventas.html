@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registro de ventas con carrito y descuento automático de stock.">
+  <title>Ventas · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html" aria-current="page">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Registrar ventas</h2>
+    <p>Cada venta se calcula y guarda sin recargar la página, con descuento automático del stock.</p>
+
+    <section class="seccion" aria-labelledby="tit-nueva">
+      <h3 id="tit-nueva">Nueva venta</h3>
+      <p id="mensaje" class="mensaje-estado" role="alert" tabindex="-1"></p>
+
+      <form class="formulario" id="form-venta" novalidate>
+        <p>
+          <label for="venta-producto">Producto</label>
+          <select class="campo" id="venta-producto"></select>
+        </p>
+        <p>
+          <label for="venta-cantidad">Cantidad</label>
+          <input class="campo" type="number" id="venta-cantidad" min="1" step="1" inputmode="numeric" value="1">
+        </p>
+        <div class="acciones-formulario">
+          <button type="submit" class="boton boton--secundario" id="agregar-producto">Agregar al carrito</button>
+        </div>
+      </form>
+
+      <h4>Carrito de la venta</h4>
+      <div class="carrito">
+        <div class="tabla-scroll" role="region" aria-label="Artículos agregados a la venta en curso" tabindex="0">
+          <table class="tabla-datos">
+            <caption>Artículos agregados a la venta en curso</caption>
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col" class="celda-numero">Cantidad</th>
+                <th scope="col" class="celda-numero">Precio</th>
+                <th scope="col" class="celda-numero">Subtotal</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="carrito"></tbody>
+          </table>
+        </div>
+        <p class="carrito__vacio" id="carrito-vacio">El carrito está vacío.</p>
+        <p class="carrito__total">Total de la venta: <strong id="total-venta" aria-live="polite">0,00</strong></p>
+        <button type="button" class="boton boton--bloque" id="confirmar-venta" disabled>Confirmar venta</button>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-historial">
+      <h3 id="tit-historial">Últimas ventas registradas</h3>
+      <p>La venta confirmada aparece aquí de inmediato.</p>
+
+      <div class="tabla-scroll" role="region" aria-label="Últimas ventas registradas" tabindex="0">
+        <table class="tabla-datos">
+          <caption>Últimas diez ventas registradas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha y hora</th>
+              <th scope="col">Artículos</th>
+              <th scope="col" class="celda-numero">Total</th>
+            </tr>
+          </thead>
+          <tbody id="historial"></tbody>
+        </table>
+      </div>
+      <p class="sin-resultados" id="sin-historial" hidden>No hay ventas registradas todavía.</p>
+      <p><a href="historial_ventas.html">Ver el historial completo con filtros por fecha y producto</a></p>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <p><a href="index.html">Volver al panel principal</a></p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/ventas.js" defer></script>
+</body>
+</html>

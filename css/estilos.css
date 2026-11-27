@@ -1,0 +1,320 @@
+/* ============================================================
+   Express Minimarket — Estilos base del producto
+   Orden de carga: estilos.css → componentes.css → responsive.css
+   Tokens en :root; ningún color fuera de aquí.
+   ============================================================ */
+
+/* ---------- 1. Variables globales ---------- */
+:root {
+  /* Escala de azules */
+  --azul-950: #071a30;
+  --azul-900: #0c2d52;
+  --azul-800: #124273;
+  --azul-700: #17589e;
+  --azul-600: #1c6fc7;
+  --azul-500: #2e86e0;
+  --azul-400: #5aa3ec;
+  --azul-300: #93c2f5;
+  --azul-200: #c4dcfa;
+  --azul-100: #e4eefb;
+  --azul-50: #f1f7fe;
+
+  /* Neutros */
+  --blanco: #ffffff;
+  --gris-100: #eef1f6;
+  --gris-200: #dde2ea;
+  --gris-400: #9aa4b2;
+  --gris-600: #5b6675;
+  --texto: #2b3442;
+  --texto-suave: var(--gris-600);
+  --fondo: var(--azul-50);
+  --borde: var(--gris-200);
+
+  /* Estados funcionales */
+  --exito-texto: #1a6b3f;
+  --exito-fondo: #e3f5ea;
+  --exito-borde: #6fbf93;
+  --error-texto: #9f1d16;
+  --error-fondo: #fceceb;
+  --error-borde: #e08b85;
+  --error-oscuro: #7a1710;
+
+  /* Capas y superposiciones */
+  --fondo-modal: rgba(7, 26, 48, 0.55);
+
+  /* Tipografía */
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fuente-mono: Consolas, "Courier New", monospace;
+  --tam-base: 1rem;
+  --tam-sm: 0.875rem;
+  --tam-xs: 0.75rem;
+  --tam-nav: 0.8125rem;
+  --tam-lg: 1.125rem;
+  --tam-titulo: 1.5rem;
+  --tam-titulo-pagina: 1.75rem;
+
+  /* Espaciado */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 1rem;
+  --esp-4: 1.5rem;
+  --esp-5: 2rem;
+  --esp-6: 3rem;
+
+  /* Formas, sombras y controles */
+  --radio-sm: 4px;
+  --radio: 8px;
+  --radio-lg: 12px;
+  --radio-pill: 999px;
+  --sombra: 0 1px 3px rgba(12, 45, 82, 0.15);
+  --sombra-alta: 0 6px 16px rgba(12, 45, 82, 0.18);
+  --sombra-foco: 0 0 0 3px var(--azul-200);
+  --transicion: 0.15s ease;
+  --alto-control: 2.75rem;
+  --alto-toque: 2.75rem;
+
+  /* Medidas */
+  --ancho: 1100px;
+  --ancho-tarjeta: 420px;
+  --ancho-dialogo: 480px;
+  --ancho-buscador: 280px;
+  --ancho-tabla-min: 640px;
+}
+
+/* ---------- 2. Reset y base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: var(--tam-base);
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  color: var(--azul-900);
+}
+
+h2 {
+  font-size: var(--tam-titulo);
+}
+
+h3 {
+  font-size: var(--tam-lg);
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--azul-700);
+}
+
+a:hover {
+  color: var(--azul-800);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+fieldset {
+  min-width: 0;
+}
+
+[hidden] {
+  display: none;
+}
+
+/* ---------- 3. Utilidades ---------- */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.salto-contenido {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--blanco);
+  color: var(--azul-900);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.salto-contenido:focus {
+  left: var(--esp-3);
+  top: var(--esp-3);
+  outline: 3px solid var(--azul-700);
+  outline-offset: 2px;
+}
+
+/* ---------- C01 · Encabezado ---------- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2) var(--esp-4);
+  background: linear-gradient(135deg, var(--azul-900), var(--azul-600));
+  color: var(--blanco);
+  padding: var(--esp-4) var(--esp-5);
+}
+
+.encabezado h1 {
+  margin: 0;
+  color: var(--blanco);
+  font-size: var(--tam-titulo);
+  letter-spacing: 0.02em;
+}
+
+.encabezado p {
+  margin: var(--esp-1) 0 0;
+  color: var(--azul-200);
+  font-size: var(--tam-sm);
+}
+
+/* ---------- C02 · Menú de navegación principal ---------- */
+.menu-principal {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  background: var(--azul-950);
+  padding: 0 var(--esp-5);
+}
+
+.menu-principal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-principal__enlace {
+  display: block;
+  padding: var(--esp-2) var(--esp-2);
+  color: var(--azul-200);
+  text-decoration: none;
+  font-size: var(--tam-nav);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: var(--transicion);
+}
+
+.menu-principal__enlace:hover {
+  background: var(--azul-800);
+  color: var(--blanco);
+}
+
+.menu-principal__enlace:focus-visible {
+  outline: 2px dashed var(--azul-300);
+  outline-offset: -2px;
+}
+
+.menu-principal__enlace[aria-current="page"] {
+  background: var(--azul-700);
+  color: var(--blanco);
+  border-bottom-color: var(--azul-300);
+}
+
+/* ---------- C03 · Contenedor principal ---------- */
+.contenido-principal {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: var(--esp-5) var(--esp-4);
+}
+
+.contenido-principal:focus {
+  outline: 3px solid var(--azul-600);
+  outline-offset: -3px;
+}
+
+.contenido-principal > h2:first-child {
+  margin-top: 0;
+  font-size: var(--tam-titulo-pagina);
+}
+
+.contenido-principal > p:first-of-type {
+  color: var(--texto-suave);
+}
+
+/* ---------- C04 · Pie de página ---------- */
+.pie-pagina {
+  background: var(--azul-900);
+  color: var(--azul-100);
+  text-align: center;
+  padding: var(--esp-4);
+  font-size: var(--tam-sm);
+}
+
+.pie-pagina p {
+  margin: 0;
+}
+
+.pie-pagina a {
+  color: var(--azul-300);
+}
+
+.pie-pagina a:hover {
+  color: var(--blanco);
+  text-decoration: underline;
+}
+
+.pie-pagina a:focus-visible {
+  outline: 2px dashed var(--azul-300);
+  outline-offset: 2px;
+}
+
+/* ---------- C05 · Sección temática ---------- */
+.seccion {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--azul-600);
+  border-radius: var(--radio);
+  padding: var(--esp-4);
+  margin-bottom: var(--esp-4);
+  box-shadow: var(--sombra);
+  scroll-margin-top: 5rem;
+}
+
+.seccion h2,
+.seccion h3 {
+  margin-top: 0;
+  color: var(--azul-800);
+}
+
+.seccion:target {
+  outline: 2px solid var(--azul-500);
+  outline-offset: 3px;
+}

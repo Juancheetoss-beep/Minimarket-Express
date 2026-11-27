@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acceso a Express Minimarket con usuario y contraseña.">
+  <title>Inicio de sesión · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html" aria-current="page">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Inicio de sesión</h2>
+    <p>Acceda a la plataforma con su usuario y contraseña para operar con su rol asignado.</p>
+
+    <section class="seccion" aria-labelledby="tit-acceso">
+      <h3 id="tit-acceso">Acceso al sistema</h3>
+      <p id="mensaje" class="mensaje-estado" role="alert" tabindex="-1"></p>
+
+      <fieldset class="tarjeta-acceso">
+        <legend>Acceder a Express Minimarket</legend>
+        <form class="formulario" id="form-sesion" novalidate>
+          <p>
+            <label for="login-usuario">Usuario</label>
+            <input class="campo" type="text" id="login-usuario" name="usuario" autocomplete="username" required>
+          </p>
+          <p>
+            <label for="login-clave">Contraseña</label>
+            <input class="campo" type="password" id="login-clave" name="clave" autocomplete="current-password" required>
+          </p>
+          <div class="acciones-formulario">
+            <button type="submit" class="boton boton--bloque">Iniciar sesión</button>
+          </div>
+        </form>
+      </fieldset>
+
+      <div class="acceso-demo">
+        <p><strong>Usuarios de demostración</strong></p>
+        <dl>
+          <dt>Administrador(a)</dt>
+          <dd>admin / admin123</dd>
+          <dt>Vendedor(a) / Cajista</dt>
+          <dd>vendedor / vendedor123</dd>
+        </dl>
+        <p>La sesión se conserva en el almacenamiento local de este navegador.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <p><a href="index.html">Ir al panel principal</a></p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/inicio_sesion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Directorio de proveedores con alta, edición, eliminación y búsqueda.">
+  <title>Proveedores · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html" aria-current="page">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Directorio de proveedores</h2>
+    <p>Alta, edición y eliminación de proveedores con búsqueda por nombre.</p>
+
+    <section class="seccion" aria-labelledby="tit-form">
+      <h3 id="tit-form">Registro de proveedores</h3>
+      <p id="mensaje" class="mensaje-estado" role="alert" tabindex="-1"></p>
+
+      <form class="formulario" id="form-proveedor" novalidate>
+        <p>
+          <label for="prov-nombre">Nombre</label>
+          <input class="campo" type="text" id="prov-nombre" autocomplete="organization" required>
+        </p>
+        <p>
+          <label for="prov-contacto">Contacto (teléfono o correo)</label>
+          <input class="campo" type="text" id="prov-contacto" autocomplete="off" required>
+        </p>
+        <p>
+          <label for="prov-productos">Productos que suministra</label>
+          <textarea class="campo" id="prov-productos" rows="3" required></textarea>
+        </p>
+        <div class="acciones-formulario">
+          <button type="submit" class="boton" id="boton-guardar">Guardar proveedor</button>
+          <button type="button" class="boton boton--secundario" id="boton-cancelar" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-lista">
+      <h3 id="tit-lista">Lista de proveedores</h3>
+
+      <div class="barra-busqueda">
+        <label for="buscar">Buscar por nombre
+          <input class="buscador" type="search" id="buscar" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="tabla-scroll" role="region" aria-label="Proveedores registrados" tabindex="0">
+        <table class="tabla-datos">
+          <caption>Proveedores registrados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Contacto</th>
+              <th scope="col">Productos que suministra</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-proveedores"></tbody>
+        </table>
+      </div>
+      <p class="sin-resultados" id="sin-proveedores" hidden>No se encontraron proveedores con ese nombre.</p>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <p><a href="compras.html">Registrar compras</a> · <a href="index.html">Panel principal</a></p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/proveedores.js" defer></script>
+</body>
+</html>

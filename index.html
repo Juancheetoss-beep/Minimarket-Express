@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel principal con indicadores, alertas de stock y últimas ventas.">
+  <title>Panel principal · Express Minimarket</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <h1>Express Minimarket</h1>
+    <div class="barra-usuario" id="barra-usuario"></div>
+  </header>
+
+  <nav class="menu-principal" id="menu-principal" aria-label="Navegación principal">
+    <button type="button" class="menu-principal__boton" aria-expanded="false" aria-controls="menu-principal-lista">Menú</button>
+    <ul id="menu-principal-lista">
+      <li><a class="menu-principal__enlace" href="inicio_rapido.html">Inicio rápido</a></li>
+      <li><a class="menu-principal__enlace" href="index.html" aria-current="page">Panel principal</a></li>
+      <li><a class="menu-principal__enlace" href="productos.html">Productos</a></li>
+      <li><a class="menu-principal__enlace" href="ventas.html">Ventas</a></li>
+      <li><a class="menu-principal__enlace" href="historial_ventas.html">Historial de ventas</a></li>
+      <li><a class="menu-principal__enlace" href="compras.html">Compras</a></li>
+      <li><a class="menu-principal__enlace" href="proveedores.html">Proveedores</a></li>
+      <li><a class="menu-principal__enlace" href="dinero.html">Dinero</a></li>
+      <li><a class="menu-principal__enlace" href="reportes.html">Reportes</a></li>
+      <li><a class="menu-principal__enlace" href="usuarios.html">Usuarios</a></li>
+      <li><a class="menu-principal__enlace" href="perfil.html">Perfil</a></li>
+      <li><a class="menu-principal__enlace" href="inicio_sesion.html">Inicio de sesión</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido-principal" id="contenido" tabindex="-1">
+    <h2>Panel de la tienda</h2>
+    <p>Indicadores calculados con la información guardada en este navegador.</p>
+
+    <ul class="indicadores" aria-label="Indicadores de la tienda">
+      <li class="indicador">
+        <span class="indicador__etiqueta">Ventas de hoy</span>
+        <strong class="indicador__valor" id="indicador-ventas-hoy">0,00</strong>
+        <a class="indicador__enlace" href="ventas.html">Registrar venta</a>
+      </li>
+      <li class="indicador">
+        <span class="indicador__etiqueta">Dinero disponible</span>
+        <strong class="indicador__valor" id="indicador-balance">0,00</strong>
+        <a class="indicador__enlace" href="dinero.html">Ver movimientos</a>
+      </li>
+      <li class="indicador" id="tarjeta-stock-bajo">
+        <span class="indicador__etiqueta">Productos con poco stock</span>
+        <strong class="indicador__valor" id="indicador-stock-bajo">0</strong>
+        <a class="indicador__enlace" href="productos.html">Revisar inventario</a>
+      </li>
+      <li class="indicador">
+        <span class="indicador__etiqueta">Productos activos</span>
+        <strong class="indicador__valor" id="indicador-productos">0</strong>
+        <a class="indicador__enlace" href="productos.html">Ver productos</a>
+      </li>
+    </ul>
+
+    <section class="seccion" aria-labelledby="tit-alertas">
+      <h3 id="tit-alertas">Alertas de reposición de stock</h3>
+      <p>Productos por debajo de su cantidad mínima. Desestimar una alerta no modifica el stock.</p>
+      <ul class="lista-operaciones" id="lista-alertas"></ul>
+      <p class="sin-resultados" id="sin-alertas" hidden>No hay productos por debajo del stock mínimo.</p>
+
+      <details class="detalle-secundario">
+        <summary>Alertas desestimadas (<span id="conteo-desestimadas" aria-live="polite">0</span>)</summary>
+        <ul class="lista-operaciones" id="lista-desestimadas"></ul>
+        <p class="sin-resultados" id="sin-desestimadas" hidden>No hay alertas desestimadas.</p>
+      </details>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-ultimas">
+      <h3 id="tit-ultimas">Últimas ventas registradas</h3>
+      <div class="tabla-scroll" role="region" aria-label="Últimas ventas registradas" tabindex="0">
+        <table class="tabla-datos">
+          <caption>Últimas cinco ventas guardadas en este navegador</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha y hora</th>
+              <th scope="col">Artículos</th>
+              <th scope="col" class="celda-numero">Total</th>
+            </tr>
+          </thead>
+          <tbody id="ultimas-ventas"></tbody>
+        </table>
+      </div>
+      <p class="sin-resultados" id="sin-ventas" hidden>Aún no hay ventas registradas.</p>
+      <p><a href="historial_ventas.html">Ver el historial completo de ventas</a></p>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <p>Express Minimarket · Panel principal</p>
+  </footer>
+
+  <script src="js/datos.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/pantallas/index.js" defer></script>
+</body>
+</html>
