@@ -1,6 +1,6 @@
 # Express Minimarket
 
-Aplicación web estática de apoyo para minitiendas: controla productos y stock, registra ventas y compras, organiza proveedores, sigue el dinero del negocio y consulta reportes. Todo se guarda en el navegador (`localStorage`), sin servidor ni instalación.
+Proyecto Desarrollado por Juan Jose Zambrano que consiste en una aplicación web estática de apoyo para minitiendas: controla productos y stock, registra ventas y compras, organiza proveedores, sigue el dinero del negocio y consulta reportes. Todo se guarda en el navegador (`localStorage`), sin servidor ni instalación.
 
 ## Estado
 
