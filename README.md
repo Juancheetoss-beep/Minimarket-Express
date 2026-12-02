@@ -8,7 +8,7 @@ Aplicación web estática de apoyo para minitiendas: controla productos y stock,
 
 ## Cómo abrir la aplicación
 
-1. Abrir `aplicacion/index.html` con doble clic en el navegador.
+1. Abrir https://juancheetoss-beep.github.io/Minimarket-Express/inicio_sesion.html en el navegador.
 2. No requiere servidor, `npm` ni compilación.
 3. Recorrer las 12 pantallas desde el menú superior.
 
